@@ -1,0 +1,2 @@
+-- Consultas SQL do projeto (Grupo 4 - PRF)
+-- Serão adicionadas no CP2 (notebook 02_etl_sql.ipynb).
