@@ -11,7 +11,7 @@ Data Science · Engenharia de Software · UniEVANGÉLICA
 ## Integrantes
 - Felipe Rodrigues Sousa - 2310179
 - Ian Correa Couto - 2310137
-- [Nome completo 3]
+- Deusmair Junio Souza Prado - 2310074
 - [Nome completo 4]
 - [Nome completo 5]
 
