@@ -22,7 +22,7 @@ Data Science · Engenharia de Software · UniEVANGÉLICA
 | 1 | **Principal:** Acidentes 2026, agrupados por ocorrência (`datatran2026.csv`) | Polícia Rodoviária Federal (PRF) | https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf | 07/10/2026 | CSV (`;`, latin-1) | Base do trabalho de limpeza |
 | 2 | Acidentes 2025, agrupados por ocorrência (`datatran2025.csv`) | Polícia Rodoviária Federal (PRF) | https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf | 02/12/2026 | CSV (`;`, latin-1) | `concat` com 2026 |
 | 3 | Estimativas da População 2025 por município (`POP2025_20260113.xls`) | IBGE | https://ftp.ibge.gov.br/Estimativas_de_Populacao/Estimativas_2025/POP2025_20260113.xls (página: https://www.ibge.gov.br/estatisticas/sociais/populacao/9103-estimativas-de-populacao.html) | 02/12/2026 | Excel (.xls) | `merge` por município + UF |
-| 4 | *(CP2)* Frota de veículos por município | Senatran (Ministério dos Transportes) | https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran | — | Excel | `merge`/`join` por município + UF |
+| 4 | Frota de veículos por município e tipo, dez/2025 (`FrotaporMunicipioetipoDEZEMBRO2025.xlsx`) | Senatran (Ministério dos Transportes) | https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran | 06/12/2026 | Excel (.xlsx) | `merge` inner + `join` por `cod_ibge` |
 
 As fontes 2, 3 e 4 são as sugeridas para o Grupo 4 no enunciado do projeto. O IBGE e a Senatran são publicadores diferentes da fonte principal.
 
@@ -34,21 +34,21 @@ projeto-grupo04/
 ├── dados/
 │   ├── brutos/        # arquivos originais
 │   ├── tratados/      # CSVs após limpeza e integração (gerados pelo notebook 01)
-│   └── projeto.db     # (CP2)
+│   └── projeto.db     # banco SQLite (gerado pelo notebook 02)
 ├── notebooks/
 │   ├── 01_extracao_integracao.ipynb
-│   ├── 02_etl_sql.ipynb          # (CP2)
+│   ├── 02_etl_sql.ipynb
 │   └── 03_eda_visualizacao.ipynb # (CP3)
-├── sql/consultas.sql             # (CP2)
+├── sql/consultas.sql
 ├── figuras/
 └── docs/
 ```
 
 ## Como rodar
 1. Instale as dependências: `pip install -r requirements.txt`
-2. Confira se os 3 arquivos estão em `dados/brutos/`: `datatran2026.csv`, `datatran2025.csv` e `POP2025_20260113.xls` (links na tabela acima).
-3. Abra `notebooks/01_extracao_integracao.ipynb` e use **Kernel → Restart & Run All**.
-4. O notebook grava as tabelas tratadas em `dados/tratados/` (a tabela integrada sai compactada como `.csv.gz`; o pandas lê direto com `pd.read_csv`).
+2. Confira se os 4 arquivos estão em `dados/brutos/`: `datatran2026.csv`, `datatran2025.csv`, `POP2025_20260113.xls` e `FrotaporMunicipioetipoDEZEMBRO2025.xlsx` (links na tabela acima).
+3. Abra `notebooks/01_extracao_integracao.ipynb` e use **Kernel → Restart & Run All**. Ele grava as tabelas tratadas em `dados/tratados/` (a tabela de acidentes sai compactada como `.csv.gz`; o pandas lê direto com `pd.read_csv`).
+4. Abra `notebooks/02_etl_sql.ipynb` e use **Kernel → Restart & Run All**. Ele carrega as tabelas tratadas no banco `dados/projeto.db` e roda as consultas de `sql/consultas.sql`.
 
 ## Vídeo do pitch
 *(entrega final)*
