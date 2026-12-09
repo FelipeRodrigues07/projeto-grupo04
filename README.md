@@ -38,9 +38,9 @@ projeto-grupo04/
 ├── notebooks/
 │   ├── 01_extracao_integracao.ipynb
 │   ├── 02_etl_sql.ipynb
-│   └── 03_eda_visualizacao.ipynb # (CP3)
+│   └── 03_eda_visualizacao.ipynb
 ├── sql/consultas.sql
-├── figuras/
+├── figuras/           # gráficos exportados em PNG (notebook 03)
 └── docs/
 ```
 
@@ -48,7 +48,19 @@ projeto-grupo04/
 1. Instale as dependências: `pip install -r requirements.txt`
 2. Confira se os 4 arquivos estão em `dados/brutos/`: `datatran2026.csv`, `datatran2025.csv`, `POP2025_20260113.xls` e `FrotaporMunicipioetipoDEZEMBRO2025.xlsx` (links na tabela acima).
 3. Abra `notebooks/01_extracao_integracao.ipynb` e use **Kernel → Restart & Run All**. Ele grava as tabelas tratadas em `dados/tratados/` (a tabela de acidentes sai compactada como `.csv.gz`; o pandas lê direto com `pd.read_csv`).
-4. Abra `notebooks/02_etl_sql.ipynb` e use **Kernel → Restart & Run All**. Ele carrega as tabelas tratadas no banco `dados/projeto.db` e roda as consultas de `sql/consultas.sql`.
+4. Abra `notebooks/02_etl_sql.ipynb` e use **Kernel → Restart & Run All**. Ele carrega as tabelas tratadas no banco `dados/projeto.db` e roda as consultas de `sql/consultas.sql`, incluindo a view `vw_resumo_municipio`.
+5. Abra `notebooks/03_eda_visualizacao.ipynb` e use **Kernel → Restart & Run All**. Ele responde as 5 perguntas analíticas e exporta os gráficos para `figuras/`.
+
+## Perguntas, hipóteses e status (CP3)
+| # | Pergunta | Status da hipótese |
+|---|---|---|
+| 1 | Horário pesa? | Confirmada — madrugada é 2,4x mais letal que a manhã |
+| 2 | Clima pesa? | Refutada — neblina (não chuva) é a condição mais letal |
+| 3 | Onde morrem mais por habitante? | Confirmada — TO, RO e PI lideram, não as UFs mais populosas |
+| 4 | Frota pesa? | Refutada — correlação ≈ 0 entre frota per capita e mortes per capita |
+| 5 | Sazonalidade (dezembro)? | Refutada/inconclusiva — agosto é o mês mais letal, variação pequena |
+
+Detalhes, números e os gráficos de cada pergunta estão em `notebooks/03_eda_visualizacao.ipynb`.
 
 ## Vídeo do pitch
 *(entrega final)*
